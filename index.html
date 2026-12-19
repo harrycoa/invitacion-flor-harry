@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flor ♡ Harry · 3 de abril de 2027</title><link rel="stylesheet" href="boda.css"><script defer src="boda.js"></script><style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="Great.ttf" as="font" type="font/ttf" crossorigin><title>Flor ♡ Harry · 3 de abril de 2027</title><link rel="stylesheet" href="boda.css"><script defer src="boda.js"></script><style>
 .heart{font:normal .55em/1.1 "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",sans-serif;color:var(--accent);vertical-align:.15em}
 h1 .heart{font-size:.42em;margin: .22em auto .35em}
 .story{margin:32px auto 0;max-width:345px;text-wrap:pretty}
@@ -12,17 +12,17 @@ h1 .heart{font-size:.42em;margin: .22em auto .35em}
 <g id="flower"><path id="petal" d="M0 0C-6-9-27-29-12-36Q0-44 11-35C23-27 7-9 0 0ZM0 0L-4-26M0 0L6-21"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="6" fill="var(--paper)"/><circle r="3"/></g>
 <g id="sprig" fill="none" stroke="currentColor" stroke-width=".9"><path d="M-4 249Q42 168 46 66Q51 33 182 5M35 149Q57 101 100 84M44 92Q33 54 5 35M91 29Q130 31 153 53"/>
 <use href="#leaf" transform="translate(24 185) rotate(40)"/><use href="#leaf" transform="translate(35 139) rotate(-41)"/><use href="#leaf" transform="translate(57 113) rotate(75) scale(.7)"/><use href="#leaf" transform="translate(70 41) rotate(16)"/><use href="#leaf" transform="translate(147 15) rotate(88)"/><use href="#leaf" transform="translate(127 37) rotate(119) scale(.7)"/><use href="#flower" transform="translate(47 69) rotate(13)"/><use href="#flower" transform="translate(109 78) scale(.59)"/><use href="#flower" transform="translate(17 22) scale(.6)"/></g></defs></svg>
-<div id="cover">
+<div id="cover"><div class="envelope" aria-hidden="true"></div>
 <div class="frame"><svg class="corner" viewBox="0 0 210 250"><use href="#sprig"/></svg><svg class="corner end" viewBox="0 0 210 250"><use href="#sprig"/></svg>
-<div><small>Nuestra boda</small><h1>Flor <i class="heart">♡</i> Harry</h1><div class="rings" aria-hidden="true"></div>
+<div><small>Nuestra boda</small><h1 aria-label="Flor y Harry"><span>Flor</span> <i class="heart">♡</i> <span>Harry</span></h1><div class="rings" aria-hidden="true"></div>
 <button id="open">Ver invitación</button><p class="stamp">03 · 04 · 2027</p></div></div></div>
-<main hidden>
+<main hidden tabindex="-1">
 <section class="photo" id="portrait"><span>F <i class="heart">♡</i> H</span></section>
 <section><small>¡Nos casamos!</small><h2>Flor <i class="heart">♡</i> Harry</h2><div class="story">
 <p>Nos prometimos casarnos cuando amarnos fuera lo más hermoso que nos hubiera sucedido en la vida. Hoy cumplimos aquella promesa.</p>
 <p class="promise">Contigo, siempre todo.</p>
 </div><hr>
-<div class="date">3 <small>abril</small> 2027</div><div id="clock"></div><h3>Guarda la fecha</h3><div id="calendar"></div><a download="Flor-y-Harry.ics" id="save">Añadir al calendario</a></section>
+<div class="date">3 <small>abril</small> 2027</div><div id="clock" role="timer" aria-label="Cuenta regresiva"></div><h3>Guarda la fecha</h3><div id="calendar"></div><a download="Flor-y-Harry.ics" id="save">Añadir al calendario</a></section>
 <section><h2>Con la bendición de Dios y de nuestras familias</h2><p>Queremos compartir contigo el día en que nos diremos «sí».</p><hr>
 <div id="places"></div></section>
 <section class="wine"><h2>Itinerario</h2><p>Ceremonia religiosa</p><b>◇</b><p>Recepción</p><small>Horarios por confirmar</small></section>
