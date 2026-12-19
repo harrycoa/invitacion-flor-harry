@@ -1,5 +1,6 @@
 @font-face{font-family:Script;src:url(Great.ttf)}@font-face{font-family:Book;src:url(Cormorant.ttf)}
 :root{
+  --bouquet:url("acuarela.webp");
   --paper:#fdfcf8;
   --linen:#dfe7dc;
   --wash:#e7efe3;
@@ -29,7 +30,28 @@
 #cover{padding:16px;background:linear-gradient(135deg,var(--garden),transparent 35% 65%,var(--garden)),linear-gradient(#fdfcf8b8,#fdfcf8e6),var(--photo) center/cover,var(--paper)}
 .frame{min-height:calc(100svh - 32px);border:1px solid color-mix(in srgb,var(--accent) 52%,transparent);display:grid;place-items:center;position:relative;isolation:isolate;padding:80px 0}
 .frame:after{content:"";position:absolute;inset:5px;border:1px solid #52725940;z-index:-1}
-.corner{position:absolute;top:-15px;left:-15px;width:44%;max-height:33%;color:var(--accent);z-index:-1}.end{inset:auto -15px -15px auto;transform:rotate(180deg)}
+.corner{display:none}
+.frame::before,.frame>div::after,.photo::before,.photo::after,
+.wine::before,.wine::after,main section:last-child::after{
+  content:"";position:absolute;pointer-events:none;
+  aspect-ratio:1;background:var(--bouquet) center/contain no-repeat;
+}
+.frame::before,.frame>div::after{
+  width:min(62vw,31svh,305px);z-index:-1
+}
+.frame::before{top:-16px;left:-16px}
+.frame>div::after{right:-16px;bottom:-16px;transform:rotate(180deg)}
+.frame{padding-block:clamp(105px,16svh,165px)}
+.frame>div{position:static}
+.photo,.wine,main section:last-child{position:relative;isolation:isolate}
+.photo::before,.photo::after{width:min(34%,145px);z-index:-1}
+.photo::before{top:0;right:0;transform:scaleX(-1)}
+.photo::after{bottom:0;left:0;transform:scaleY(-1)}
+.wine::before,.wine::after{width:clamp(64px,22%,110px);z-index:-1}
+.wine::before{top:-12px;left:0}
+.wine::after{bottom:-12px;right:0;transform:rotate(180deg)}
+main section:last-child{padding-bottom:clamp(120px,35vw,195px)}
+main section:last-child::after{bottom:0;right:0;transform:rotate(180deg);width:50%;z-index:-1}
 small,.stamp,h3{font:normal 12px/1.6 Georgia,serif;letter-spacing:.21em;text-transform:uppercase}
 h1,h2,.photo span{font:normal clamp(70px,20vw,104px)/1.02 Script,cursive;color:var(--ink);margin:36px 0 20px}h1 i{display:block;font:normal .49em/1.1 Script;color:var(--accent)}
 .rings{width:42px;height:29px;margin:26px auto 34px;position:relative;transform:rotate(-12deg)}.rings:before,.rings:after{content:"";position:absolute;width:24px;height:24px;left:0;border:1.5px solid var(--accent);border-radius:50%}.rings:after{left:15px;top:4px}
@@ -43,9 +65,19 @@ hr{width:42%;border:0;border-top:1px solid var(--accent);margin:60px auto}hr:aft
 form{max-width:360px;margin:auto;font-size:17px}label{text-align:left;display:block;margin:18px 0}input,select,textarea{display:block;width:100%;padding:12px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:inherit;font:16px Book;margin-top:5px}
 dialog{background:var(--paper);color:inherit;border:1px solid var(--accent);padding:25px;width:min(90%,400px)}dialog::backdrop{background:#22364bcc}dialog button{display:block;margin:16px auto 0;background:transparent;color:var(--ink)}
 #gallery img{width:75%;margin:42px auto 0;border:12px solid white;box-shadow:0 6px 20px #22364b22;transform:rotate(-3deg)}#gallery img:nth-child(even){transform:rotate(3deg)}
-@media(max-height:680px){.frame{padding:48px 0}h1{font-size:64px;margin:20px 0}.rings{margin:20px auto}}
+@media(max-height:680px){.frame{padding:95px 0}.frame::before,.frame>div::after{width:min(49vw,27svh)}h1{font-size:64px;margin:20px 0}.rings{margin:20px auto}}
 .frame small,.stamp,h3,.date small{color:var(--forest)}
 #calendar span:nth-child(-n+7){color:var(--leaf-shadow)}
 #clock div:nth-child(even){background:var(--mist)}
 form{--accent:var(--leaf-shadow)}
 dialog button:hover{background:var(--wash);color:var(--forest)}
+
+/* Reservar el centro de la portada para los nombres y el botón. */
+@media (max-width:360px){
+  .frame::before,.frame>div::after{width:49vw}
+  .wine{padding-block:70px}
+}
+@media (max-height:480px){
+  .frame{padding-block:72px}
+  .frame::before,.frame>div::after{width:min(38vw,130px)}
+}
